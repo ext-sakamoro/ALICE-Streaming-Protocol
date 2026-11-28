@@ -4,6 +4,10 @@ All notable changes to ALICE-Streaming-Protocol will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- 試験 `scripts/test_python_bindings.py`: `python` 拡張を実行中の python 用に debug で build して import し、登録した名前の export と version、2D DCT を正規直交 DCT-II (script に書き下す) と、逆変換の往復、mask の run-length の往復、I packet の往復を確かめる 9 本 (試験 0 本は失敗) `src/python.rs` の pyclass 4 型に `align_of <= 16` の compile 時 assert (CPython は object を 16 byte 境界で確保する)
+- CI: `python` job (runner の python3 で `python` feature の clippy と上の試験、numpy は venv に入れる) これまで `python` feature は CI で build されていなかった
+
 ### Security
 - `bincode-compat` は bincode crate を使わず、alice-serial の `bincode1` で bincode 1 の layout を読み書きする bincode (RUSTSEC-2025-0141、unmaintained) は依存 graph から消え、`deny.toml` と `cargo audit --ignore` の除外を外した `scripts/no_bincode_in_graph.sh` が全 feature の依存 graph と Cargo.lock に bincode が戻ると落ちる (0 package も落ちる)
 - 変わらないもの: feature 名 `bincode-compat`、関数 `to_bytes_bincode` / `write_to_buffer_bincode` / `from_bytes_bincode`、wire の byte (`tests/fixtures/bincode1/` が bincode 1.3.3 で書いた I / D / C / S Packet を固定、I と D は `sdf_scene` / `sdf_delta` / `person_mask` を運ぶ) この経路は FlatBuffers が運べない 3 つの field の唯一の wire
@@ -31,6 +35,7 @@ All notable changes to ALICE-Streaming-Protocol will be documented in this file.
 - CI: 公開する文面の検査 (`Public text` workflow、`scripts/public_text.sh`) を追加 ALICE-Law の `scripts/public_text_check.py` を `.github/public-text-pin` の revision で取得し、SHA-256 が一致した時だけ使って、HEAD の全 tracked file (path と本文) と送った commit (message・追加行・追加 path) を読む 何も比較できなければ失敗する preflight でも走る
 
 ### Fixed
+- Python の `dct_2d` / `idct_2d` は `size * size` と長さの合わない入力で panic していた `ValueError` を返す
 - Release profile no longer sets `panic = "abort"`: PyO3 turns a Rust panic into a Python `PanicException` only when the panic can unwind, so with `abort` any panic inside a `libasp` call (a mismatched NumPy shape, an index past the frame) terminated the interpreter instead of raising
 
 ### Added
