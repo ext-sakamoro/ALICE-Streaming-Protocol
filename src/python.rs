@@ -380,20 +380,33 @@ fn extract_colors_with_weights<'py>(
 // DCT Transform
 // =============================================================================
 
+/// `input` must hold `size * size` values (the DCT indexes it as a square block)
+fn check_square_block(len: usize, size: usize) -> PyResult<()> {
+    if size.checked_mul(size) == Some(len) {
+        Ok(())
+    } else {
+        Err(pyo3::exceptions::PyValueError::new_err(format!(
+            "input length {len} != size * size (size {size})"
+        )))
+    }
+}
+
 /// Perform 2D DCT (`NumPy` optimized)
 #[pyfunction]
 #[allow(clippy::needless_pass_by_value)]
-fn dct_2d(py: Python<'_>, input: Vec<f64>, size: usize) -> Bound<'_, PyArray1<f64>> {
+fn dct_2d(py: Python<'_>, input: Vec<f64>, size: usize) -> PyResult<Bound<'_, PyArray1<f64>>> {
+    check_square_block(input.len(), size)?;
     let result = dct2d(&input, size);
-    result.into_pyarray(py)
+    Ok(result.into_pyarray(py))
 }
 
 /// Perform inverse 2D DCT (`NumPy` optimized)
 #[pyfunction]
 #[allow(clippy::needless_pass_by_value)]
-fn idct_2d(py: Python<'_>, input: Vec<f64>, size: usize) -> Bound<'_, PyArray1<f64>> {
+fn idct_2d(py: Python<'_>, input: Vec<f64>, size: usize) -> PyResult<Bound<'_, PyArray1<f64>>> {
+    check_square_block(input.len(), size)?;
     let result = idct2d(&input, size);
-    result.into_pyarray(py)
+    Ok(result.into_pyarray(py))
 }
 
 /// Encode DCT coefficients to sparse format
@@ -1199,6 +1212,14 @@ fn decode_voice<'py>(
 // =============================================================================
 // Python Module
 // =============================================================================
+
+// CPython allocates every object (and the pyclass contents inside it) on a 16-byte boundary; a pyclass
+// whose contents need a larger alignment is undefined behaviour (debug builds abort with a misaligned
+// pointer dereference, release builds run silently on a misaligned address). Hold such data in a Box.
+const _: () = assert!(core::mem::align_of::<PyMotionEstimator>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyDctTransform>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyHybridTransmitter>() <= 16);
+const _: () = assert!(core::mem::align_of::<PyHybridReceiver>() <= 16);
 
 /// ALICE Streaming Protocol - High-performance video streaming codec
 #[pymodule]
