@@ -15,6 +15,7 @@ All notable changes to ALICE-Streaming-Protocol will be documented in this file.
 - `ctutils` 0.4.2 → 0.4.5 (lock のみ、RUSTSEC-2026-0385: 0.4.4 未満の mask と u128 の比較が定数時間でない) 経路は `alice-crypto` → `blake3` 1.8.7 → `digest` 0.11.3 → `ctutils` 0.4.5 の rust-version は 1.87 で、この crate の宣言 (1.87) と同じ
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - 依存: alice-sync の要求を 0.9 に上げる (alice-sync 22f9374) lock は alice-sign 0.2.0 (bb9637e) / alice-identity 1c0df51 / alice-crypto 0.7.1 (0d3fc5e) / alice-codec 78b283c (alice-db 0.7 を要求する版、codec の差は Python の拡張と manifest) に動き、curve25519-dalek は 4.1.3 から 5.1.0 になる (RUSTSEC-2026-0620 の対象の版は lock に残らない) 他の alice-* は元の commit のまま、code の変更なし
 - CI: fuzz の build の依存を `fuzz/Cargo.lock` で固定する (以前は追跡せず毎回解決していた) 本体の `Cargo.lock` から作り、共通の依存は版も commit も同じ
 - CI (共有の写し): `scripts/id_move_check.py` と試験を ALICE-Law の表が移行先とする ALICE-Analytics の bytes にした
