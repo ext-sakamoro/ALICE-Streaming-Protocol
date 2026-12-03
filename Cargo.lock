@@ -58,7 +58,7 @@ dependencies = [
 [[package]]
 name = "alice-crypto"
 version = "0.7.1"
-source = "git+https://github.com/ext-sakamoro/ALICE-Crypto?branch=main#0d3fc5ef083e2d3d37c1960d188245ecfdb6067e"
+source = "git+https://github.com/ext-sakamoro/ALICE-Crypto?branch=main#59e665a75e7e7aea0473221904be9800836a996a"
 dependencies = [
  "aes-gcm",
  "argon2",
@@ -80,8 +80,8 @@ source = "git+https://github.com/ext-sakamoro/ALICE-DetMath?branch=main#5b319bf6
 
 [[package]]
 name = "alice-identity"
-version = "4.0.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Identity?branch=main#1c0df5124d6a9fab9c850a79ecc82a2a51b8cc83"
+version = "5.0.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Identity?branch=main#7ba76ef88761d9b9a91ee3eae0428895ad863ccc"
 dependencies = [
  "alice-crypto",
  "alice-sign",
@@ -114,8 +114,8 @@ dependencies = [
 
 [[package]]
 name = "alice-sign"
-version = "0.2.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Sign?branch=main#bb9637e2172c71d99616f61b4034ee9dc43af562"
+version = "0.3.1"
+source = "git+https://github.com/ext-sakamoro/ALICE-Sign?branch=main#5db9e127d75fab910ee60d662fc4647f0bcedf34"
 dependencies = [
  "ed25519-dalek",
  "sha2 0.11.2",
@@ -123,8 +123,8 @@ dependencies = [
 
 [[package]]
 name = "alice-sync"
-version = "0.9.0"
-source = "git+https://github.com/ext-sakamoro/ALICE-Sync?branch=main#22f9374c8ef5829a3dd0dc3df487172d43540948"
+version = "0.10.0"
+source = "git+https://github.com/ext-sakamoro/ALICE-Sync?branch=main#23b2058ff6571ada8d464bb5f6a28f56816a3f9b"
 dependencies = [
  "alice-identity",
  "alice-sign",
@@ -1024,9 +1024,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "plotters"
