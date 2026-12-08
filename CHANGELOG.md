@@ -15,6 +15,7 @@ All notable changes to ALICE-Streaming-Protocol will be documented in this file.
 - `ctutils` 0.4.2 → 0.4.5 (lock のみ、RUSTSEC-2026-0385: 0.4.4 未満の mask と u128 の比較が定数時間でない) 経路は `alice-crypto` → `blake3` 1.8.7 → `digest` 0.11.3 → `ctutils` 0.4.5 の rust-version は 1.87 で、この crate の宣言 (1.87) と同じ
 
 ### Changed
+- CI の test を名前の一覧から `cargo test --tests` (feature なしと docs.rs の feature 組) に変え、tests/ の全 file を走らせる (一覧に無かった tests/g1_conversion_pins.rs が一度も走っていなかった) scripts/preflight.sh は生成器の今の版で再生成
 - 依存: alice-sync の要求を 0.10 に上げる (ALICE-Sync main 23b2058、alice-sign 0.3 と alice-identity 5.0 を要る版) lock は alice-sync 0.10.0 / alice-sign 0.3.1 (5db9e12) / alice-identity 5.0.0 (7ba76ef) / alice-crypto 59e665a に動き、取り下げられた pin-project-lite 0.2.17 は 0.2.19 にした この crate が使う `alice_sync::Event` / `EventKind` は変わらず、`sync` feature の試験 (`sync_bridge`) は通る 公開 API と wire は変わらない
 - 依存: alice-physics の要求を `>=4, <6` にする (4.0 と 5.0 のどちらも受け取る、lock は ALICE-Physics main d2188ca の 5.0.0) lock は alice-physics / alice-physics-core 5.0.0 と alice-det-math a53d1d1 に動く この crate が使う `PhysicsWorld` / `PhysicsConfig` / `RigidBody` / `Fix128` / `Vec3Fix` で code の変更は要らず、`physics` feature の試験 (`physics_bridge`) は通る
 - lock: 取り下げられた sha2 0.11.2 を 0.11.3 に、rustix を RUSTSEC-2026-0486 の直った 1.1.6 に上げる

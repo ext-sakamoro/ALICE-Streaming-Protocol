@@ -38,18 +38,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Test (no default features)
-        run: cargo test --lib --no-default-features
-      - name: Test (docs.rs feature set)
-        run: cargo test --lib --no-default-features --features "$ALL_FEATURES"
-      - name: Analytic oracle tests (closed-form laws, default config)
-        run: cargo test --test analytic_oracle --no-default-features
-      - name: Analytic oracle tests (feature-gated bridges)
-        run: cargo test --test analytic_oracle --no-default-features --features "$ALL_FEATURES"
-      - name: Wire roundtrip tests (FlatBuffers full fidelity, bincode path)
-        run: cargo test --test wire_roundtrip --no-default-features --features bincode-compat
-      - name: bincode-compat bytes pinned to bincode 1.3.3 (fixtures)
-        run: cargo test --test bincode1_fixtures --no-default-features --features bincode-compat
+      # every test target (unit tests and each file under tests/): listing targets by name let a
+      # new file go unrun; files gated on a feature run in the second step
+      - name: Tests, every target (no default features)
+        run: cargo test --tests --no-default-features
+      - name: Tests, every target (docs.rs feature set)
+        run: cargo test --tests --no-default-features --features "$ALL_FEATURES"
       - name: bincode absent from the dependency graph (the bincode-compat path uses alice-serial's bincode1)
         run: bash scripts/no_bincode_in_graph.sh
       - name: Doc tests
